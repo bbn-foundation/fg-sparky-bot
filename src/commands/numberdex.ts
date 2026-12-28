@@ -76,8 +76,8 @@ const Numberdex: Command = {
         const user = interaction.options.getUser("user", false) ?? interaction.user;
         const dbUser = await getUser(user.id, interaction.guildId);
         // oxlint-disable-next-line typescript/no-unsafe-enum-assignment typescript/no-unsafe-type-assertion
-        const sortingOrder = interaction.options.getString("sorting") as NumberhumanSortingOrder | null
-          ?? NumberhumanSortingOrder.ByCatchId;
+        const sortingOrder = (interaction.options.getString("sorting") ?? NumberhumanSortingOrder.ByCatchId) as NumberhumanSortingOrder;
+        const showDuplicates = interaction.options.getBoolean("show-duplicates");
         if (dbUser === null) {
           await interaction.reply({
             content: "sorry that user doesn't exist within the database",
@@ -85,7 +85,7 @@ const Numberdex: Command = {
           });
           return;
         }
-        await numberdexShowHumans(interaction, user, sortingOrder);
+        await numberdexShowHumans(interaction, user, sortingOrder, showDuplicates ?? false);
         return;
       }
       case "trade": {
@@ -184,6 +184,11 @@ const Numberdex: Command = {
           type: ApplicationCommandOptionType.User,
         },
         {
+          name: "show-duplicates",
+          description: "Show numberhumans with the same name",
+          type: ApplicationCommandOptionType.Boolean,
+        },
+        {
           name: "sorting",
           description: "Sort the list by a specific type",
           type: ApplicationCommandOptionType.String,
@@ -211,6 +216,10 @@ const Numberdex: Command = {
             {
               name: NumberhumanSortingOrder.ByName,
               value: NumberhumanSortingOrder.ByName,
+            },
+            {
+              name: NumberhumanSortingOrder.ByDuplicates,
+              value: NumberhumanSortingOrder.ByDuplicates,
             },
           ],
         },

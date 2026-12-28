@@ -45,6 +45,10 @@ export async function getNumberhumansBy(
     case NumberhumanSortingOrder.ByName: {
       return numberhumans.toSorted((a, b) => Numberhumans.get(a.id).unwrap().name.localeCompare(Numberhumans.get(b.id).unwrap().name))
     }
+    case NumberhumanSortingOrder.ByDuplicates: {
+      // handled by /numberdex show-humans
+      return numberhumans;
+    }
 
     default: {
       throw new TypeError("unreachable condition");

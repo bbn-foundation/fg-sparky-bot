@@ -1,10 +1,13 @@
-import { type NumberhumanData, UserProfile } from "#db";
+import type { NumberhumanData} from "#db";
+import { UserProfile } from "#db";
 import { Numberhumans } from "#stores";
 import type { ServerSlashCommandInteraction } from "#utils/types.ts";
 import { italic, MessageFlags, type User } from "discord.js";
 import { getNumberhumansBy } from "./numberhumans.ts";
-import type { NumberhumanSortingOrder } from "./sorting.ts";
+import { NumberhumanSortingOrder } from "./sorting.ts";
 import { PaginatedMessage } from "@sapphire/discord.js-utilities";
+
+const duplicateCounts = new Map<string, number>();
 
 function capitalize<T extends string>(val: T): Capitalize<T> {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -19,18 +22,27 @@ function createCollectionMessage(user: User, page: number, numberhumans: Numberh
     const totalHP = value.totalHP(Numberhumans).toFixed(2);
     const totalAtk = value.totalAtk(Numberhumans).toFixed(2);
     const evolution = capitalize(value.evolution);
-    return `#${value.catchId}: Lv. ${value.level}, ${
+    return [
+      `#${value.catchId}: Lv. ${value.level}, ${
       evolution === "None" ? "" : italic(`${evolution} `)
-    }"${humanInStore.name}" (HP: ${totalHP}, ATK: ${totalAtk})`;
+    }"${humanInStore.name}" (HP: ${totalHP}, ATK: ${totalAtk})`,
+      duplicateCounts.has(humanInStore.name) ? `-# +${duplicateCounts.get(humanInStore.name)!} other duplicates numberhumans` : null
+      ];
   });
 
-  return `${header}\n\n${body.slice((page - 1) * chunk, page * chunk).join("\n")}`;
+  const bodyString = body.slice((page - 1) * chunk, page * chunk)
+    .flat()
+    .filter(value => value !== null)
+    .join("\n");
+
+  return `${header}\n\n${bodyString}`;
 }
 
 export default async function numberdexShowHumans(
   interaction: ServerSlashCommandInteraction,
   user: User,
   sortingOrder: NumberhumanSortingOrder,
+  showDuplicates: boolean,
 ): Promise<void> {
   const dbUser = await UserProfile.findOne({
     where: {
@@ -52,11 +64,29 @@ export default async function numberdexShowHumans(
     return;
   }
 
-  const numberhumanChunk = 25;
+  const seen = new Set();
+  let filtered = showDuplicates ? realNumbers : realNumbers.filter((value) => {
+    const human = Numberhumans.get(value.id).expect("for the numberhuman to exist");
+    if (seen.has(human.name)) {
+      duplicateCounts.set(human.name, (duplicateCounts.get(human.name) ?? 0) + 1);
+      return false;
+    }
+    seen.add(human.name);
+    return true;
+  })
+
+  if (sortingOrder === NumberhumanSortingOrder.ByDuplicates) {
+    filtered = filtered.toSorted((a, b) => {
+      const [humanA, humanB] = [Numberhumans.get(a.id).unwrap(), Numberhumans.get(b.id).unwrap()];
+      return (duplicateCounts.get(humanB.name) ?? 0) - (duplicateCounts.get(humanA.name) ?? 0);
+    })
+  }
+
+  const numberhumanChunk = showDuplicates ? 25 : 15;
   const paginatedContent = new PaginatedMessage();
 
-  for (let i = 0; i < realNumbers.length; i += numberhumanChunk) {
-    paginatedContent.addPageContent(createCollectionMessage(user, Math.floor(i / numberhumanChunk) + 1, realNumbers, numberhumanChunk))
+  for (let i = 0; i < filtered.length; i += numberhumanChunk) {
+    paginatedContent.addPageContent(createCollectionMessage(user, Math.floor(i / numberhumanChunk) + 1, filtered, numberhumanChunk))
   }
 
   await paginatedContent.run(interaction);

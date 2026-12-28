@@ -15,4 +15,6 @@ export enum NumberhumanSortingOrder {
   ByLevel = "by-level",
   /** Sorts by alphabetical names */
   ByName = "by-name",
+  /** Sorts by duplicate entries */
+  ByDuplicates = "by-duplicates"
 }
