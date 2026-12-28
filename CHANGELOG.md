@@ -1,5 +1,28 @@
 # changelog
 
+## v1.4.3 - December 27th, 2026
+
+welcome back ig
+
+### Features
+
+- \[[`034b084a`](https://github.com/skylafalls/fg-sparky-bot/commit/034b084a9e2902f2d99953439805555a88728974)\] - numberdex: Show duplicate numberhuman counts
+- \[[`b129c9b1`](https://github.com/skylafalls/fg-sparky-bot/commit/b129c9b15727cebc7bbe9483ac86ab737fd4db40)\] - numberdex: numberdex without the catch btuton by @skylafalls
+- \[[`22ca7a95`](https://github.com/skylafalls/fg-sparky-bot/commit/22ca7a95cbd728c2015477af600cb14d73b11516)\] - user/leaderboard: add global option to show across all servers by @skylafalls
+- \[[`2d69b21d`](https://github.com/skylafalls/fg-sparky-bot/commit/2d69b21de878c8767a00f3f5505dc78a1cd8819a)\] - cmds: add command to show list of numberdex channels by @skylafalls
+- \[[`06c8179d`](https://github.com/skylafalls/fg-sparky-bot/commit/06c8179d52fecc76b203f5ef454d1c35077ac314)\] - user/show: show latest entry caught and guessed by @skylafalls
+- \[[`de941fe9`](https://github.com/skylafalls/fg-sparky-bot/commit/de941fe9d85a98a7fa2cced31dfdd6aec51a7f0d)\] - cmds: add /about to show bot info by @skylafalls
+- \[[`650209e0`](https://github.com/skylafalls/fg-sparky-bot/commit/650209e07d6decd3f54037ff670de4b5ba6e6f08)\] - numberdex: funny evolution hah by @skylafalls
+
+### Fixes
+
+- \[[`a208d5b6`](https://github.com/skylafalls/fg-sparky-bot/commit/a208d5b630f2e93f5737245ac7127d214bd2d872)\] - numberdex: why did you time out the bot by @skylafalls
+- \[[`1acdd675`](https://github.com/skylafalls/fg-sparky-bot/commit/1acdd675c0f43f902e8f0a2479d2c97ca7271fef)\] - numberdex: destroy cron job if its an invalid channel by @skylafalls
+
+### Refactors
+
+- \[[`bed77d89`](https://github.com/skylafalls/fg-sparky-bot/commit/bed77d891210abf9b0ed7631ddf41039262723b8)\] - rewrite with bun
+
 ## v1.4.2 - June 24th, 2026
 
 a lot of fixes, some refactoring, bleh

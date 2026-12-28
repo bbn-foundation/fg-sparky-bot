@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "GPL-3.0-or-later",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "scripts": {
     "dev": "bun run src/main.ts",
     "build": "mkdir -p dist && bun compile --trim --outfile=dist/fg-sparky-bot src/main.ts",
