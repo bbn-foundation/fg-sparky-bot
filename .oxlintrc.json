@@ -20,7 +20,7 @@
   "env": {
     "builtin": true,
     "node": true,
-    "es2024": true
+    "es2026": true
   },
   "rules": {
     // Errors
@@ -55,7 +55,6 @@
     "import/named": "error",
     /// eslint-plugin-jsdoc
     "jsdoc/check-access": "error",
-    "jsdoc/check-empty-tags": "error",
     /// eslint-plugin-n
     "node/no-exports-assign": "error",
     /// oxc
@@ -69,8 +68,6 @@
     "promise/no-return-in-finally": "error",
     "promise/no-nesting": "error",
     /// typescript-eslint'
-    "typescript/explict-module-boundary-types": "error",
-    "typescript/explict-function-return-type": "error",
     "typescript/no-dynamic-delete": "error",
     "typescript/no-import-type-side-effects": "error",
     "typescript/adjacent-overload-signatures": "error",
@@ -150,7 +147,7 @@
     "unicorn/filename-case": [
       "warn",
       {
-        "case": "kebab-case"
+        "case": "kebabCase"
       }
     ],
     // Type aware rules
@@ -191,9 +188,11 @@
     "typescript/require-await": "warn",
     "typescript/switch-exhaustiveness-check": "warn",
     // Disables
-    "import/no-dependencies": "off",
+    "typescript/strict-void-return": "off",
     "typescript/return-await": "off",
     "typescript/strict-boolean-expressions": "off",
-    "import/max-dependencies": "off"
+    "typescript/prefer-readonly-parameter-types": "off",
+    "import/max-dependencies": "off",
+    "eslint/no-underscore-dangle": "off"
   }
 }

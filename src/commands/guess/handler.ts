@@ -12,7 +12,6 @@ import { Logger } from "#utils/logger.ts";
 import type { StoredNumberInfo } from "#utils/types.ts";
 import {
   type ChatInputCommandInteraction,
-  type Client,
   Collection,
   type Message,
 } from "discord.js";
@@ -53,9 +52,9 @@ export function handleResponse(
       GuessCooldowns.set(interaction.channelId, false);
 
       const previousPerson = streakTracker.get(interaction.channelId);
-      if (previousPerson !== `${message.author.id}.${message.guildId!}`) {
-        streakCollection.resetStreak(message.author.id, message.guildId!);
-        streakTracker.set(interaction.channelId, `${message.author.id}.${message.guildId!}`);
+      if (previousPerson !== `${message.author.id}.${message.guildId}`) {
+        streakCollection.resetStreak(message.author.id, message.guildId);
+        streakTracker.set(interaction.channelId, `${message.author.id}.${message.guildId}`);
       }
 
       await updateUserStats(message, user, streakCollection, number, message.content);

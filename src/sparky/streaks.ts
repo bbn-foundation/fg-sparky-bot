@@ -38,6 +38,8 @@ export class StreakCollection extends Collection<string, number> {
         if (!user) return;
 
         user.bestStreak = Math.max(user.bestStreak, streak);
+        // no that's how the map function works
+        // oxlint-disable-next-line typescript/consistent-return
         return user.save();
       }),
       // oxlint-disable-next-line promise/always-return

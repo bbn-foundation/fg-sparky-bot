@@ -1,3 +1,4 @@
+// oxlint-disable no-redeclare
 /**
  * @license
  * fg-sparky-bot - Guess the FG number based on its symbol
@@ -17,7 +18,7 @@ export interface NumberhumanInfo {
   baseHP: number;
   baseATK: number;
   ability: string | null;
-  isSpoilered?: boolean;
+  isSpoilered?: boolean | undefined;
 }
 
 export const NumberhumanInfo: ZodType<NumberhumanInfo> = z.strictObject({

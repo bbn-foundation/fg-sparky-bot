@@ -119,10 +119,9 @@ export default async function userShow(
     const uniqueNumberhumanIds: string[] = [];
     const numberhumansUnique = numberhumans.filter(item => {
       if (uniqueNumberhumanIds.includes(item.id)) return false;
-      else {
         uniqueNumberhumanIds.push(item.id);
         return true;
-      }
+
     })
 
     message.addPageContent([
@@ -141,7 +140,7 @@ export default async function userShow(
       `View your numberhuman collection with ${slashCommandMention}.`,
     ].join("\n"));
 
-    message.run(interaction);
+    await message.run(interaction);
   } else {
     await interaction.followUp("sorry, fg sparky bot doesn't have data for this user");
   }

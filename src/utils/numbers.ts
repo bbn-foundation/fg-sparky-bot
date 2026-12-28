@@ -33,6 +33,9 @@ export function getGainFromDifficulty<T extends keyof DifficultyTokenMap>(
     case "legendary": {
       return 500 as never;
     }
+    default: {
+      throw new TypeError("only valid difficulties are easy medium hard and legendary")
+    }
   }
 }
 // oxlint-enable no-unsafe-type-assertion
@@ -54,9 +57,7 @@ export function ordinalOf(
   return `${number}th`;
 }
 
-export function countEntriesUnique<
-  T extends Record<Difficulties, { uuid: string }[]>,
->(numbers: T, difficulty: Difficulties, entries: string[]): number {
+export function countEntriesUnique(numbers: Record<Difficulties, { uuid: string }[]>, difficulty: Difficulties, entries: string[]): number {
   const filtered = numbers[difficulty].filter((entry) => {
     for (const uuid of entries) {
       if (entry.uuid === uuid) return true;
@@ -66,9 +67,7 @@ export function countEntriesUnique<
   return filtered.length;
 }
 
-export function countEntriesTotal<
-  T extends Record<Difficulties, { uuid: string }[]>,
->(numbers: T, difficulty: Difficulties, entries: string[]): number {
+export function countEntriesTotal(numbers: Record<Difficulties, { uuid: string }[]>, difficulty: Difficulties, entries: string[]): number {
   const filtered = entries.filter((uuid) => {
     for (const entry of numbers[difficulty]) {
       if (uuid === entry.uuid) return true;
@@ -78,9 +77,7 @@ export function countEntriesTotal<
   return filtered.length;
 }
 
-export function countHumansUnique<
-  T extends Record<Rarities, { uuid: string }[]>,
->(numberhumans: T, rarity: Rarities, entries: string[]): number {
+export function countHumansUnique(numberhumans: Record<Rarities, { uuid: string }[]>, rarity: Rarities, entries: string[]): number {
   const filtered = numberhumans[rarity].filter((entry) => {
     for (const uuid of entries) {
       if (entry.uuid === uuid) return true;
@@ -90,9 +87,7 @@ export function countHumansUnique<
   return filtered.length;
 }
 
-export function countHumansTotal<
-  T extends Record<Rarities, { uuid: string }[]>,
->(numberhumans: T, rarity: Rarities, entries: string[]): number {
+export function countHumansTotal(numberhumans: Record<Rarities, { uuid: string }[]>, rarity: Rarities, entries: string[]): number {
   const filtered = entries.filter((uuid) => {
     for (const entry of numberhumans[rarity]) {
       if (uuid === entry.uuid) return true;

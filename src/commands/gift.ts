@@ -109,8 +109,7 @@ const Gift: Command = {
           || interact.customId === "gift-reject-button")
       ) {
         clearTimeout(timeout);
-        if (interact.customId === "gift-accept-button") {
-          if (giftCollection.get(reply) !== interact.user.id) {
+        if (giftCollection.get(reply) !== interact.user.id) {
             Logger.warning(`User ${interact.user.displayName} tried accepting someone else's gift (greedy...)`);
             await interact.reply({
               content: "You are not the person being gifted, greedy!",
@@ -118,6 +117,7 @@ const Gift: Command = {
             });
             return;
           }
+        if (interact.customId === "gift-accept-button") {
           Logger.info(`user ${user.displayName} accepted the gift`);
           userInDB.tokens += Math.floor(amount * 0.95);
           giftingUser.tokens -= amount;
@@ -134,14 +134,6 @@ const Gift: Command = {
             )} has accepted your gift. I wish you two a happy life together.`,
           );
         } else {
-          if (giftCollection.get(reply) !== interact.user.id) {
-            Logger.warning(`User ${interact.user.displayName} tried accepting someone else's gift (greedy...)`);
-            await interact.reply({
-              content: "You are not the person being gifted, greedy!",
-              flags: MessageFlags.Ephemeral,
-            });
-            return;
-          }
           Logger.info(`user ${user.displayName} declined the gift`);
           giftCollection.delete(reply);
           await interaction.editReply({

@@ -33,6 +33,9 @@ interface CorrectResponseArgs {
 
 interface SplashResponseArgs {
   type: "splash";
+  correctHuman?: string;
+  guessedHuman?: string;
+  mentionId?: string;
 }
 
 type RandomResponseArgs = CorrectResponseArgs | FailResponseArgs | FleeResponseArgs | SpawnResponseArgs | SplashResponseArgs;

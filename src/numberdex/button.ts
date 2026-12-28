@@ -1,10 +1,10 @@
 import { createNumberhuman, getUser, createUser } from "#db";
 import { Responses } from "#stores";
-import { NumberhumanInfo } from "#stores-types";
+import type { NumberhumanInfo } from "#stores-types";
 import { NUMBERDEX_FLEE_DELAY } from "#utils/constants.ts";
 import { joinStringArray, formatPercent } from "#utils/formatter.ts";
 import { getRandomRange } from "#utils/numbers.ts";
-import { bold, ComponentType, italic, Message, TextInputStyle, userMention, type ModalComponentData, type ModalSubmitInteraction } from "discord.js";
+import { type Message,bold,ComponentType,italic,TextInputStyle,userMention,type ModalComponentData,type ModalSubmitInteraction} from "discord.js";
 import { Logger } from "#utils/logger.ts";
 import { EvolutionType, getEvolutionBuff } from "./evolutions.ts";
 import { createGuessHandler } from "#utils/guess-handler.ts";
@@ -75,7 +75,6 @@ export async function updateUserStats(
     }
     // and saves.
     await user.save();
-    await numberhuman.save();
   } else {
     Logger.info(`user not found, creating user and adding the numberhuman`);
     const newUser = createUser(interaction.user.id, interaction.guildId);
@@ -93,8 +92,8 @@ export async function updateUserStats(
       ]),
     );
     await newUser.save();
-    await numberhuman.save();
   }
+  await numberhuman.save();
 }
 
 
@@ -131,12 +130,12 @@ export function catchButtonHandler(okNumber: NumberhumanInfo, sentMessage: Messa
     const submission = await interaction.awaitModalSubmit({
       filter: i => i.customId === `numberhuman-guess-modal-${interaction.id}`,
       time: NUMBERDEX_FLEE_DELAY,
-    }).catch(error => {
+    }).catch((error: unknown) => {
       Logger.error(error);
       return null;
     });
 
-    if (submission) {
+    if (submission && submission.inGuild()) {
       Logger.debug(
         `User ${interaction.user.displayName} submitted the numberhuman, verifying it's correct...`,
       );
@@ -155,7 +154,7 @@ export function catchButtonHandler(okNumber: NumberhumanInfo, sentMessage: Messa
         await sentMessage.edit({
           components: [createButtonRow(true)],
         });
-        await updateUserStats(submission as ModalSubmitInteraction<"raw" | "cached">, okNumber, guess);
+        await updateUserStats(submission, okNumber, guess);
       } else {
         const failMessage = Responses.getRandom({
           type: "fail",

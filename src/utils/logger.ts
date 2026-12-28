@@ -30,7 +30,9 @@ export const Logger: WinstonLogger = createLogger({
   }),
   exitOnError: false,
   transports: [
+    // oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
     new transports.Console(),
+    // oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
     new transports.File({
       filename: `fg-sparky-bot.log`,
       format: format.uncolorize(),

@@ -1,6 +1,7 @@
-import { NumberhumanData, UserProfile } from "#db";
+// oxlint-disable max-depth
+import { type UserProfile, NumberhumanData } from "#db";
 import type { ServerSlashCommandInteraction } from "#utils/types.ts";
-import { bold, InteractionResponse, MessageFlags, userMention, type Interaction, type User } from "discord.js";
+import { type InteractionResponse,bold,MessageFlags,userMention,type Interaction,type User} from "discord.js";
 import { Numberhumans } from "#stores";
 import { Logger } from "#utils/logger.ts";
 import { formatHuman } from "#utils/formatter.ts";
@@ -11,11 +12,13 @@ const tradeCollection = new WeakMap<InteractionResponse, {
   accepted: [boolean, boolean];
 }>();
 
+// oxlint-disable-next-line max-params
 async function commenceTrade(interaction: ServerSlashCommandInteraction, traderProfile: UserProfile, recipientProfile: UserProfile, traderHuman: NumberhumanData, recipientHuman: NumberhumanData) {
   traderHuman.caughtBy = recipientProfile;
   recipientHuman.caughtBy = traderProfile;
   await traderHuman.save();
   await recipientHuman.save();
+  // oxlint-disable unicorn/prefer-spread
   traderProfile.numberhumansGuessed = traderProfile.numberhumansGuessed.filter(uuid => uuid !== traderHuman.id).concat(recipientHuman.id);
   traderProfile.numberhumansGuessedUnique = traderProfile.numberhumansGuessedUnique.filter(uuid => uuid !== traderHuman.id).concat(recipientHuman.id);
   recipientProfile.numberhumansGuessed = recipientProfile.numberhumansGuessed.filter(uuid => uuid !== recipientHuman.id).concat(traderHuman.id);
@@ -126,7 +129,6 @@ export async function numberdexTrade(
               content: "You are not the person being traded with, greedy!",
               flags: MessageFlags.Ephemeral,
             });
-            return;
           } else if (tradeCollection.get(reply)!.users[0] === interact.user.id) {
             // trader accepted the deal
             if (tradeCollection.get(reply)!.accepted[0]) {
@@ -136,17 +138,17 @@ export async function numberdexTrade(
                 flags: MessageFlags.Ephemeral,
               });
               return;
-            } else {
+            }
               // player hasnt accepted
               tradeCollection.get(reply)!.accepted[0] = true;
               await interaction.editReply({
                 content: (await reply.fetch()).content.concat(`\n-# Proposer ${trader.displayName} has accepted the trade.`),
               });
               if (tradeCollection.get(reply)!.accepted.reduce((a, b) => a && b)) {
-                commenceTrade(interaction, traderProfile, recipientProfile, traderHuman, recipientHuman);
+                await commenceTrade(interaction, traderProfile, recipientProfile, traderHuman, recipientHuman);
                 client.off("interactionCreate", handler);
               }
-            }
+
           } else if (tradeCollection.get(reply)!.users[1] === interact.user.id) {
             // recipient accepted the deal
             if (tradeCollection.get(reply)!.accepted[1]) {
@@ -156,17 +158,17 @@ export async function numberdexTrade(
                 flags: MessageFlags.Ephemeral,
               });
               return;
-            } else {
+            }
               // player hasnt accepted
               tradeCollection.get(reply)!.accepted[1] = true;
               await interaction.editReply({
                 content: (await reply.fetch()).content.concat(`\n-# Recipient ${recipient.displayName} has accepted the trade.`),
               });
               if (tradeCollection.get(reply)!.accepted.reduce((a, b) => a && b)) {
-                commenceTrade(interaction, traderProfile, recipientProfile, traderHuman, recipientHuman);
+                await commenceTrade(interaction, traderProfile, recipientProfile, traderHuman, recipientHuman);
                 client.off("interactionCreate", handler);
               }
-            }
+
           }
         }
       } else {

@@ -42,10 +42,10 @@ const numberhumanData: NumberhumanInfo = {
   rarity: args.rarity as Rarities,
   hashedName: hasher.digest("hex"),
   image: newFilePath,
-  baseHP: Number.parseInt(args.hp, 10),
-  baseATK: Number.parseInt(args.attack, 10),
+  baseHP: Math.trunc(Number(args.hp)),
+  baseATK: Math.trunc(Number(args.attack)),
   ability: args.ability ?? null,
-  isSpoilered: args.spoiler
+  isSpoilered: Boolean(args.spoiler)
 };
 
 const json = NumberhumanInfo.array().parse(await Bun.file("numbers/numberhumans.json").json());

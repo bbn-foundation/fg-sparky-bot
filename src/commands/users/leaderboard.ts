@@ -1,4 +1,4 @@
-import { NumberhumanData, UserProfile } from "#db";
+import { NumberhumanData } from "#db";
 import { EvolutionType } from "#numberdex/evolutions.ts";
 import { Numberhumans, Numbers } from "#stores";
 import { formatPercent } from "#utils/formatter.ts";
@@ -27,7 +27,8 @@ export async function userLeaderboardDisplay(
 
   const global = interaction.options.getBoolean("global") ?? false;
   const leaderboardChunk = 15;
-  // oxlint-disable-next-line no-unsafe-type-assertion: guarantened to be one of the types because of the discord api
+  // discord api interactions guarantees the type
+  // oxlint-disable-next-line no-unsafe-type-assertion typescript/no-unsafe-enum-assignment
   const leaderboardType = interaction.options.getString("type", true) as LeaderboardDisplayType;
 
   Logger.info("/user-leaderboard: fetching user data...");
@@ -76,6 +77,9 @@ export async function userLeaderboardDisplay(
       case LeaderboardDisplayType.HighestStreak: {
         return `highest streaks ${globalIndicator}`;
       }
+      default: {
+        throw new TypeError("unreachable case detected");
+      }
     }
   })();
 
@@ -86,6 +90,7 @@ export async function userLeaderboardDisplay(
       const index = preIndex + i;
       const position = ordinalOf(index + 1);
       // Sometimes an IIFE looks better then chaining ternaries
+      // oxlint-disable-next-line no-shadow
       const header = ((index) => {
         if (index % leaderboardChunk === 0) return "##";
         if (index % leaderboardChunk === 1) return "###";
@@ -142,5 +147,5 @@ export async function userLeaderboardDisplay(
     })
   }
 
-  paginatedContent.run(interaction);
+  await paginatedContent.run(interaction);
 }

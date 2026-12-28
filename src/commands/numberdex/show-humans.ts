@@ -1,7 +1,7 @@
 import { type NumberhumanData, UserProfile } from "#db";
 import { Numberhumans } from "#stores";
 import type { ServerSlashCommandInteraction } from "#utils/types.ts";
-import { bold, italic, MessageFlags, type User } from "discord.js";
+import { italic, MessageFlags, type User } from "discord.js";
 import { getNumberhumansBy } from "./numberhumans.ts";
 import type { NumberhumanSortingOrder } from "./sorting.ts";
 import { PaginatedMessage } from "@sapphire/discord.js-utilities";
@@ -44,7 +44,7 @@ export default async function numberdexShowHumans(
     dbUser,
     Numberhumans,
   );
-  if (realNumbers.length <= 0) {
+  if (realNumbers.length === 0) {
     await interaction.reply({
       content: `you do not have any numberhumans, please play NumberDex first.`,
       flags: MessageFlags.Ephemeral,
@@ -59,5 +59,5 @@ export default async function numberdexShowHumans(
     paginatedContent.addPageContent(createCollectionMessage(user, Math.floor(i / numberhumanChunk) + 1, realNumbers, numberhumanChunk))
   }
 
-  paginatedContent.run(interaction);
+  await paginatedContent.run(interaction);
 }

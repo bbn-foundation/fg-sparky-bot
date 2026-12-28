@@ -16,7 +16,7 @@ const options = program.opts<{
   type: string;
 }>();
 
-const type = String(options.type);
+const type = options.type;
 
 const newResponses = await Bun.file(options.file).text();
 
