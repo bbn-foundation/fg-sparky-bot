@@ -4,20 +4,20 @@ import type { NumberhumanInfo } from "#stores-types";
 import { NUMBERDEX_FLEE_DELAY } from "#utils/constants.ts";
 import{ joinStringArray, formatPercent } from "#utils/formatter.ts";
 import { getRandomInt, getRandomRange } from "#utils/numbers.ts";
-import { Message, userMention, italic, bold } from "discord.js";
+import { type Message, userMention, italic, bold } from "discord.js";
 import { Logger } from "#utils/logger.ts";
 import { EvolutionType, getEvolutionBuff } from "./evolutions.ts";
 import { createGuessHandler } from "#utils/guess-handler.ts";
 
 const handlePlayerGuess = createGuessHandler("blake2b512");
 
-export function messageHandler(okNumber: NumberhumanInfo, sentMessage: Message) {
+export function messageHandler(okNumber: NumberhumanInfo, sentMessage: Message<true>) {
   const collector = sentMessage.channel.createMessageCollector({
     dispose: true,
     time: NUMBERDEX_FLEE_DELAY - 1,
   });
 
-  collector.once("end", async (_, reason: string) => {
+  collector.once("end", async (_: any, reason: string) => {
     if (reason === "success") return;
     Logger.info("user failed to catch in time");
     collector.stop();
@@ -39,7 +39,7 @@ export function messageHandler(okNumber: NumberhumanInfo, sentMessage: Message) 
   });
 
   collector.on("collect", async (message: Message) => {
-    if (message.author.bot) return;
+    if (message.author.bot || !message.inGuild()) return;
     if (
       handlePlayerGuess(message.content, { number: okNumber.name, hashedNumber: okNumber.hashedName })
     ) {
@@ -47,7 +47,7 @@ export function messageHandler(okNumber: NumberhumanInfo, sentMessage: Message) 
       await sentMessage.edit({
         content: sentMessage.content + `\n-# ✅ This numberhuman has been caught by ${userMention(message.author.id)}.`
       })
-      await updateUserStats(message as Message<true>, okNumber);
+      await updateUserStats(message, okNumber);
     } else {
       const failMessage = Responses.getRandom({
         type: "fail",
@@ -66,7 +66,6 @@ export function messageHandler(okNumber: NumberhumanInfo, sentMessage: Message) 
         await message.reply(failMessage);
       } catch (error) {
         if (!Error.isError(error)) throw error;
-        return;
       }
     }
   });
@@ -130,7 +129,6 @@ async function updateUserStats(
     }
     // and saves.
     await user.save();
-    await numberhuman.save();
   } else {
     Logger.info(`user not found, creating user and adding the numberhuman`);
     const newUser = createUser(message.author.id, message.guildId);
@@ -148,6 +146,6 @@ async function updateUserStats(
       ]),
     );
     await newUser.save();
-    await numberhuman.save();
   }
+  await numberhuman.save();
 }

@@ -9,14 +9,14 @@ import { Responses } from "#stores";
 import type { NumberhumanInfo, NumberhumanStore } from "#stores-types";
 import { Result } from "@sapphire/result";
 import {
+  type GuildChannel,
   ActionRowBuilder,
   AttachmentBuilder,
   ButtonBuilder,
   ButtonStyle,
   ComponentType,
   type Message,
-  type SendableChannels,
-} from "discord.js";
+  type SendableChannels} from "discord.js";
 
 export function createButtonRow(
   disabled?: boolean,
@@ -35,8 +35,8 @@ export function createButtonRow(
 
 export async function spawnNumberhuman(
   store: NumberhumanStore,
-  channel: SendableChannels,
-): Promise<Result<[NumberhumanInfo, Message], Error | ReferenceError>> {
+  channel: SendableChannels & GuildChannel,
+): Promise<Result<[NumberhumanInfo, Message<true>], Error | ReferenceError>> {
   const numberhuman = store.getRandom();
   const randomSpawnMessage = Responses.getRandom({
     type: "spawn",
@@ -47,26 +47,26 @@ export async function spawnNumberhuman(
         .setName(okHuman.image.slice(okHuman.image.lastIndexOf("/") + 1))
         .setDescription("The numberhuman you have to guess")
         .setSpoiler(okHuman.isSpoilered ?? false);
-      if (Deno.env.get("NUMBERDEX_BUTTON")) {
+      if (Bun.env.NUMBERDEX_BUTTON) {
         return Result.ok([
           okHuman,
-          // oxlint-disable-next-line no-await-in-loop: still not a loop
+          // oxlint-disable-next-line eslint/no-await-in-loop
           await channel.send({
             content: randomSpawnMessage,
             files: [image],
             components: [createButtonRow()],
           }),
         ]);
-      } else {
+      }
         return Result.ok([
           okHuman,
-          // oxlint-disable-next-line no-await-in-loop: still not a loop
+          // oxlint-disable-next-line no-await-in-loop
           await channel.send({
             content: randomSpawnMessage,
             files: [image],
           }),
         ]);
-      }
+
     }
     return Result.err(new ReferenceError("no numberhuman was found"));
   } catch (err) {

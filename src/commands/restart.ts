@@ -1,5 +1,5 @@
 import type { Command } from "#utils/types.ts";
-import { type Client, type CommandInteraction } from "discord.js";
+import type { Client, CommandInteraction } from "discord.js";
 
 const Restart: Command = {
   async run(_client: Client, interaction: CommandInteraction): Promise<void> {

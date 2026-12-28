@@ -147,5 +147,5 @@ export default async function serverStatisticsDisplay(
     `Out of the total ${bold(numberdexStats.totalHumans)} numberhumans, a total of ${bold(numberdexStats.evolutions.total)} has been evolved.`,
   ]))
 
-  message.run(interaction);
+  await message.run(interaction);
 }

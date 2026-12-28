@@ -47,7 +47,7 @@ export class CooldownCollection extends Collection<string, Collection<string, nu
       timestamps.set(userId, now);
       setTimeout(() => timestamps.delete(userId), cooldownAmount);
     }
-    // oxlint-disable-next-line no-unsafe-type-assertion: only way to construct a None value
+    // oxlint-disable-next-line no-unsafe-type-assertion typescript/no-unsafe-type-assertion
     return Option.none as Option<number>;
   }
 }

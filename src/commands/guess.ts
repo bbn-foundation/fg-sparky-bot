@@ -16,7 +16,7 @@ const devMessage = process.env.NODE_ENV === "development"
   : "";
 
 const Guess: Command = {
-  async run(client: Client, interaction: CommandInteraction<"raw" | "cached">): Promise<void> {
+  async run(_: Client, interaction: CommandInteraction<"raw" | "cached">): Promise<void> {
     if (!interaction.isChatInputCommand()) {
       Logger.error(`Tried invoking command ${this.name} as something other then a slash command`);
       await interaction.reply("This command must be run as a slash command (eg. as /guess)!");
@@ -33,6 +33,7 @@ const Guess: Command = {
       GuessCooldowns.set(interaction.channelId, false);
       return;
     }
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const difficulty = interaction.options.get("difficulty", true).value as
       | Exclude<Difficulties, "legendary">
       | "random";
@@ -53,7 +54,8 @@ const Guess: Command = {
     const content = unwrappedEntry.difficulty === "legendary"
       ? `**DIFFICULTY: LEGENDARY**\nGuess the number, you have **60** seconds.`
       : `Difficulty: ${unwrappedEntry.difficulty}\nGuess the number, you have **40** seconds.`;
-    const image = new AttachmentBuilder(Buffer.from(await Deno.readFile(unwrappedEntry.image)))
+    const file = await Bun.file(unwrappedEntry.image).arrayBuffer();
+    const image = new AttachmentBuilder(Buffer.from(file))
       .setName(unwrappedEntry.image.slice(unwrappedEntry.image.lastIndexOf("/") + 1))
       .setSpoiler(unwrappedEntry.uuid === "d828f344-b134-47a1-93c9-56e25d5c9e61");
 

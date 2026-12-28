@@ -1,5 +1,5 @@
 import { NumberInfo as NumberInfoSchema } from "#stores-types";
-import type { Difficulties } from "#utils/types";
+import type { Difficulties } from "#utils/types.ts";
 import { Command } from "commander";
 import { copyFile, readdir } from "node:fs/promises";
 
@@ -29,6 +29,7 @@ const numbers = (
       const fileExtension = fileName.slice(fileName.lastIndexOf("."));
       if (fileExtension.endsWith("DS_Store") || fileExtension.endsWith("txt")) return;
       const number = (() => {
+        // oxlint-disable-next-line no-shadow
         const number = fileName.slice(0, fileName.lastIndexOf("."));
         switch (number) {
           default: {
@@ -44,6 +45,7 @@ const numbers = (
       const newFilePath = `${directory}/${uuid}${fileExtension}`;
       await copyFile(filePath, newFilePath);
       await Bun.file(filePath).delete();
+      // oxlint-disable-next-line typescript/consistent-return
       return {
         uuid,
         name: difficulty === "legendary" ? null : number,

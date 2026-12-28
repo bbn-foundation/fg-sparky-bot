@@ -24,9 +24,9 @@ const options = program.opts<{
   difficulty: Difficulties;
 }>();
 
-const filePath = String(options.file);
-const numberName = String(options.number);
-const difficulty = String(options.difficulty);
+const filePath = options.file;
+const numberName = options.number;
+const difficulty = options.difficulty;
 
 const hash = sha512.update(numberName.toLowerCase()).digest("hex");
 const fileExtension = filePath.split(".").pop();
@@ -43,7 +43,6 @@ const output: NumberInfo = {
   name: numberName,
   hashedName: hash,
   image: newFilePath,
-  // @ts-expect-error: i run this script, i trust myself
   difficulty,
 };
 

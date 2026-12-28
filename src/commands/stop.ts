@@ -14,7 +14,7 @@ const Stop: Command = {
       return;
     }
     await interaction.reply("Shutting down");
-    Deno.exit(0);
+    process.exit(0);
   },
   description: "Turn the bot off",
   name: "stop",

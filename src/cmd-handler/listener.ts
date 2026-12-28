@@ -50,7 +50,7 @@ export async function handleSlashCommand(
 
   if (slashCommand.name !== "guess") {
     for (const timestamp of CommandCooldowns.check(slashCommand, interaction.user.id)) {
-      // oxlint-disable-next-line no-await-in-loop: not a loop (using iterators to unwrap the option)
+      // oxlint-disable-next-line no-await-in-loop
       await interaction.reply({
         content: `Chill man you can't run /${slashCommand.name}, you can try again <t:${timestamp.toString()}:R>.`,
         flags: MessageFlags.Ephemeral,

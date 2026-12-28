@@ -17,7 +17,7 @@ function successMessage(args: {
   const header = args.number.uuid === "dd35acbf-4c92-4710-b4ed-7d6f9d4beca5"
     ? `perhaps a jet 2 holiday may interest you?\nhey, you guessed correctly! nice job!`
     : `hey, you guessed correctly! nice job!`;
-  const streakMessage = args.streak !== undefined ? `you currently have a ${args.streak} successful guess streak, keep it up!` : "";
+  const streakMessage = args.streak === undefined ? "" : `you currently have a ${args.streak} successful guess streak, keep it up!`;
 
   if (args.achs.length > 0) {
     const achData = args.achs.map(id => Achievements.get(id)).filter(a => a !== undefined);
@@ -26,9 +26,9 @@ function successMessage(args: {
       italic(a.description)
     ].join("\n")).join(`\n\n`);
     return `${achMessage}\n\n${header}\n${tokenGain}\n${streakMessage}`;
-  } else {
-    return `${header}\n${tokenGain}\n${streakMessage}`;
   }
+    return `${header}\n${tokenGain}\n${streakMessage}`;
+  
 }
 
 export async function updateUserStats(

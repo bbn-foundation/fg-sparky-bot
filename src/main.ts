@@ -13,7 +13,6 @@ import { Command } from "commander";
 import { Client } from "discord.js";
 import packageJson from "../package.json" with { type: "json" };
 import { initClient } from "./index.ts";
-import "@std/dotenv/load";
 import { PaginatedMessage } from "@sapphire/discord.js-utilities";
 
 const program = new Command()
@@ -42,6 +41,7 @@ const client: Client = new Client({
 });
 
 declare global {
+  // oxlint-disable-next-line eslint/no-shadow-restricted-names
   namespace globalThis {
     var client: Client;
   }
@@ -49,7 +49,7 @@ declare global {
 
 globalThis.client = client;
 
-const shutdownHandler = async () => {
+const shutdownHandler = async (): Promise<never> => {
   process.off("SIGINT", shutdownHandler);
   process.off("SIGTERM", shutdownHandler);
   Logger.notice("shutting down bot");

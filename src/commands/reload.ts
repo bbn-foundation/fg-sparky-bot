@@ -19,7 +19,7 @@ enum ReloadStoreType {
 const Reload: Command = {
   async run(_: Client, interaction: CommandInteraction<"raw" | "cached">): Promise<void> {
     if (!interaction.isChatInputCommand()) return;
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    // oxlint-disable-next-line typescript/no-unsafe-enum-assignment, typescript/no-unsafe-type-assertion
     switch (interaction.options.getString("store", true) as ReloadStoreType) {
       case ReloadStoreType.Numberhumans: {
         await Numberhumans.reload();

@@ -13,14 +13,20 @@ export class AchievementStore {
    * Load achievements from the data file.
    */
   async load() {
-    this._achievements = (await import(import.meta.resolve(this._fileName))).default;
+    const achievements = await import(import.meta.resolve(this._fileName)) as unknown;
+    // @ts-expect-error: I know how to write
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    this._achievements = achievements?.default as Achievement[];
   }
 
   /**
    * Reloads achievements from the data file.
    */
   async reload() {
-    this._achievements = (await import(`${import.meta.resolve(this._fileName)}?a=${Math.random()}`));
+    const achievements = await import(`${import.meta.resolve(this._fileName)}?a=${Math.random()}`) as unknown;
+    // @ts-expect-error: I know how to write
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    this._achievements = achievements?.default as Achievement[];
   }
 
   /**

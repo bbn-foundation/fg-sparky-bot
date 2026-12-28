@@ -72,6 +72,10 @@ export async function getProfilesByType(
         where: { guildId },
       });
     }
+
+    default: {
+      throw new TypeError("unreachable case detected")
+    }
   }
 }
 
@@ -143,6 +147,10 @@ export async function getGlobalProfilesByType(
         order: { bestStreak: "DESC" },
         select: { id: true, bestStreak: true },
       }), "id");
+    }
+
+    default: {
+      throw new TypeError("unreachable case detected")
     }
   }
 }

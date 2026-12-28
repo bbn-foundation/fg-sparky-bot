@@ -19,7 +19,7 @@ const About: Command = {
     const version = execSync("git describe --abbrev=0");
     const branch = execSync("git symbolic-ref --short HEAD");
 
-    const botVersion = `${version.toString("utf-8").trim()} (commit ${commit.toString("utf-8").trim()}) ${Deno.env.get("NODE_ENV") === "development" ? `[**INDEV**, on ${branch.toString("utf-8").trim()} branch]` : ""}`;
+    const botVersion = `${version.toString("utf-8").trim()} (commit ${commit.toString("utf-8").trim()}) ${Bun.env.NODE_ENV === "development" ? `[**INDEV**, on ${branch.toString("utf-8").trim()} branch]` : ""}`;
 
     await interaction.client.guilds.fetch();
 

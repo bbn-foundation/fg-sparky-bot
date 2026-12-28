@@ -33,10 +33,11 @@ export class DataStore<T extends DataStoreEntry = DataStoreEntry> {
    */
   async reload(merge = false): Promise<this> {
     if (merge) {
+      const file = Bun.file(this.file)
       const oldData = structuredClone(this.data);
       const newData = await this.schema
         .array()
-        .parseAsync(JSON.parse(await Deno.readTextFile(this.file)) as unknown);
+        .parseAsync(await file.json() as unknown);
       const mergedData = Object.assign(oldData, newData);
       this.data = mergedData;
       await this.save();
@@ -52,7 +53,8 @@ export class DataStore<T extends DataStoreEntry = DataStoreEntry> {
    * @returns The fully initialized class.
    */
   async load(): Promise<this> {
-    const fileJSON = JSON.parse(await Deno.readTextFile(this.file)) as unknown;
+    const file = Bun.file(this.file)
+    const fileJSON = await file.json() as unknown;
     const validatedData = await this.schema.array().parseAsync(fileJSON);
     this.data = validatedData;
     return this;
@@ -63,7 +65,7 @@ export class DataStore<T extends DataStoreEntry = DataStoreEntry> {
    */
   async save(): Promise<void> {
     const data = JSON.stringify(this.data, undefined, 2);
-    await Deno.writeTextFile(this.file, data);
+    await Bun.write(this.file, data);
   }
 
   /**

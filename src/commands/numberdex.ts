@@ -46,6 +46,7 @@ const Numberdex: Command = {
         const cron = NumberdexBaker.add({
           name: `numberdex-channel-${channel.id}`,
           cron: "@every_5_minutes",
+          // oxlint-disable-next-line no-empty-function
           async callback(): Promise<void> {},
         });
         setupCallback(Numberhumans, cron, channel);
@@ -74,6 +75,7 @@ const Numberdex: Command = {
       case "show-humans": {
         const user = interaction.options.getUser("user", false) ?? interaction.user;
         const dbUser = await getUser(user.id, interaction.guildId);
+        // oxlint-disable-next-line typescript/no-unsafe-enum-assignment typescript/no-unsafe-type-assertion
         const sortingOrder = interaction.options.getString("sorting") as NumberhumanSortingOrder | null
           ?? NumberhumanSortingOrder.ByCatchId;
         if (dbUser === null) {
@@ -123,7 +125,7 @@ const Numberdex: Command = {
           return;
         }
         const cronJobs = NumberdexBaker.getJobNames();
-        const channels = cronJobs.filter(id => id.match(/^numberdex-channel-[0-9]+/gi)).map(id => id.slice(id.lastIndexOf("-") + 1));
+        const channels = cronJobs.filter(id => id.match(/^numberdex-channel-[0-9]+/gvi)).map(id => id.slice(id.lastIndexOf("-") + 1));
         await interaction.reply({
           content: [
             `# List of numberdex channels:`,
@@ -139,7 +141,6 @@ const Numberdex: Command = {
           content: `sorry that subcommand has not been implemented yet`,
           flags: MessageFlags.Ephemeral,
         });
-        return;
       }
     }
   },

@@ -15,6 +15,7 @@ import { Responses } from "#stores";
 const currentHash = () => execSync("git rev-parse --short HEAD");
 
 export function registerHandlers(client: Client): void {
+  // oxlint-disable-next-line no-shadow
   client.once("clientReady", (client: Client<true>) => {
     const formattedDate = loginFormatter.format(Date.now());
     Logger.notice(`Bot running as ${client.user.username} (started at ${formattedDate})`);
@@ -32,7 +33,7 @@ export function registerHandlers(client: Client): void {
     if (!client.isReady()) return;
     const splash = Responses.getRandom({
       type: "splash"
-    }).unwrapOr(`currently running on v${packageJson.version}+${currentHash()}`);
+    }).unwrapOr(`currently running on v${packageJson.version}+${currentHash().toString()}`);
     client.user.setActivity({
       name: "custom-status",
       state: splash,
